@@ -1,4 +1,4 @@
-# ntnx-api-java-sdk-external
+# Java SDKs for Nutanix APIs
 This is the staging repo for publishing v4 API JAVA SDKs. 
 
 # Publishing process
@@ -9,5 +9,5 @@ The SDKs gets published to this repository as github packages via circle ci. Cli
 
 ### IMPORTANT
 ```diff
-- Please don't publish directly to this repo.
+- SDK packages are uploaded through an automated pipeline. No manual changes must be made.
 ```
