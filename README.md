@@ -7,8 +7,7 @@ This is the staging repo for publishing v4 API JAVA SDKs.
 
 The SDKs gets published to this repository as github packages via circle ci. Click [here](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) for more info about github packages.
 
-NOTE: Please don't publish directly to this repo.
-
-
-
-
+### IMPORTANT
+```diff
+- Please don't publish directly to this repo.
+```
