@@ -1,13 +1,11 @@
 # Java SDKs for Nutanix APIs
-This is the staging repo for publishing v4 API JAVA SDKs. 
+Staging Area for external Java SDKs of Nutanix APIs
 
 # Publishing process
 
-![image](etc/pipeline.png)
+![image (1)](https://user-images.githubusercontent.com/50940815/174028904-fb7c5869-c033-4d19-a101-25388f9d09aa.png)
 
-The SDKs gets published to this repository as github packages via circle ci. Click [here](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) for more info about github packages.
-
-### IMPORTANT
 ```diff
 - SDK packages are uploaded through an automated pipeline. No manual changes must be made.
 ```
+Click [here](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) for more info about github packages.
