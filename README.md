@@ -17,7 +17,7 @@ Staging Area for Java SDKs of Nutanix APIs to be published externally
 ```xml
 <url>https://github.com/nutanix-core/ntnx-api-java-sdk-external/blob/main/vmm/README.md</url>
 to
-<url>https://github.com/nutanix/ntnx-api-java-sdk/blob/main/vmm/README.md</url>
+<url>https://github.com/nutanix/ntnx-api-java-clients/blob/main/vmm/README.md</url>
 ```
 
 
@@ -33,3 +33,9 @@ to
 - SDK packages are uploaded through an automated pipeline. No manual changes must be made.
 ```
 Click [here](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) for more info about github packages.
+
+#### Contact List
+ 1. [Sujeet Mishra(Staging Publishing)](mailto:sujeet.mishra@nutanix.com)
+ 2. [Athar Ejaz(Staging Publishing)](mailto:athar.ejaz@nutanix.com)
+ 3. [Gagan Singh(Staging Publishing)](mailto:gagan.singh@nutanix.com)
+ 4. [Owen Richter(External Publishing)](mailto:owen.richter@nutanix.com)
