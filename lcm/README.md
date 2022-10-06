@@ -107,7 +107,7 @@ public class Sample {
     // Configure the client
     // ...
     BundlesApi bundlesApi = new BundlesApi(client);
-    String uuid = "^DB8Fe20C-56eF-aeFc-bBEe-8AE50dBF6B11$";
+    String uuid = "^36B5563A-77B1-Afa5-76c4-5f81dc7D2bFE$";
     GetBundleInfoApiResponse getBundleInfoApiResponse = bundlesApi.getBundle(uuid);
   }
 }
@@ -143,7 +143,7 @@ public class Sample {
     // ...
     // perform GET call
     BundlesApi bundlesApi = new BundlesApi(client);
-    String uuid = "^DB8Fe20C-56eF-aeFc-bBEe-8AE50dBF6B11$";
+    String uuid = "^36B5563A-77B1-Afa5-76c4-5f81dc7D2bFE$";
     GetBundleInfoApiResponse getBundleInfoApiResponse = bundlesApi.getBundle(uuid);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getBundleInfoApiResponse);
