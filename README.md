@@ -11,7 +11,7 @@ Staging Area for Java SDKs of Nutanix APIs to be published externally
 | storage      | Storage Containers                           | com.nutanix.api.storage-java-client     | 4.0.1-alpha-2    |
 | iam          | Identity and Access Management               | com.nutanix.api.iam-java-client         | 4.0.1-alpha-1    |
 | lcm          | Life Cycle Management                        | com.nutanix.api.lcm-java-client         | 4.0.1-alpha-1    |
-| files        | File Server Management                       | com.nutanix.api.files-java-client       | 4.0.1-alpha-1    |
+| files        | File Server Management                       | com.nutanix.api.files-java-client       | 4.0.1-alpha-2    |
 
 # Project Structure
 Project will contain the following: 
