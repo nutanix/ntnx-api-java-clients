@@ -12,7 +12,7 @@ Staging Area for Java SDKs of Nutanix APIs to be published externally
 | iam          | Identity and Access Management               | com.nutanix.api.iam-java-client         | 4.0.2-alpha-1    |
 | lcm          | Life Cycle Management                        | com.nutanix.api.lcm-java-client         | 4.0.1-alpha-1    |
 | files        | File Server Management                       | com.nutanix.api.files-java-client       | 4.0.1-alpha-2    |
-| networking   | AHV Networking                               | com.nutanix.api.networking-java-client  | 4.0.1-alpha.1    |
+| networking   | AHV Networking                               | com.nutanix.api.networking-java-client  | 4.0.1-alpha-1    |
 
 # Project Structure
 Project will contain the following: 
