@@ -9,7 +9,7 @@ The Java client for Nutanix Vmm Versioned APIs is designed for Java client appli
 ## Version
 
 - API version: v4.0.a1
-- Package version: 4.0.1-alpha-1
+- Package version: 4.0.2-alpha-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>vmm-java-client</artifactId>
-  <version>4.0.1-alpha-1</version>
+  <version>4.0.2-alpha-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:vmm-java-client:4.0.1-alpha-1")
+    implementation("com.nutanix.api:vmm-java-client:4.0.2-alpha-1")
 }
 ```
 
@@ -110,8 +110,8 @@ public class Sample {
     // Configure the client
     // ...
     VmApi vmApi = new VmApi(client);
-    String vmExtId = "03ba8ced-93AA-18D5-BEE4-76B5cEF8FAEd";
-    String extId = "61f1afCF-c4ad-DB7a-cC6c-Bea10DBbB8de";
+    String vmExtId = "fCBcf98A-6DbA-fFe5-eCC1-fc3e7Efbabea";
+    String extId = "dDeddfE5-dabD-5F5f-5e5D-Ff0ABA8FCA41";
     GetCdromResponse getCdromResponse = vmApi.getCdromByExtId(vmExtId, extId);
   }
 }
@@ -147,8 +147,8 @@ public class Sample {
     // ...
     // perform GET call
     VmApi vmApi = new VmApi(client);
-    String vmExtId = "03ba8ced-93AA-18D5-BEE4-76B5cEF8FAEd";
-    String extId = "61f1afCF-c4ad-DB7a-cC6c-Bea10DBbB8de";
+    String vmExtId = "fCBcf98A-6DbA-fFe5-eCC1-fc3e7Efbabea";
+    String extId = "dDeddfE5-dabD-5F5f-5e5D-Ff0ABA8FCA41";
     GetCdromResponse getCdromResponse = vmApi.getCdromByExtId(vmExtId, extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getCdromResponse);
@@ -201,10 +201,10 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=vmm&version=v4.0.a1&language=). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=vmm&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
 
 ## Contact us
-In case of issues please reach out to us at the [mailing list](sdk@nutanix.com)
+In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com)
