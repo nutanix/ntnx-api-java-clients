@@ -4,14 +4,15 @@ Staging Area for Java SDKs of Nutanix APIs to be published externally
 # Versions
 | Namespace    | Description                                  | Package Name                            | Version          |
 |--------------|----------------------------------------------|-----------------------------------------|------------------|
-| vmm          | Virtual Machine Management                   | com.nutanix.api.vmm-java-client         | 4.0.1-alpha-1    |
-| prism        | Tasks and Monitoring                         | com.nutanix.api.prism-java-client       | 4.0.1-alpha-1    |
-| clustermgmt  | Infra Management                             | com.nutanix.api.clustermgmt-java-client | 4.0.1-alpha-1    |
-| aiops        | Alerts and Resources                         | com.nutanix.api.aiops-java-client       | 4.0.1-alpha-1    |
-| storage      | Storage Containers                           | com.nutanix.api.storage-java-client     | 4.0.1-alpha-2    |
-| iam          | Identity and Access Management               | com.nutanix.api.iam-java-client         | 4.0.1-alpha-1    |
+| vmm          | Virtual Machine Management                   | com.nutanix.api.vmm-java-client         | 4.0.2-alpha-1    |
+| prism        | Tasks and Monitoring                         | com.nutanix.api.prism-java-client       | 4.0.2-alpha-1    |
+| clustermgmt  | Infra Management                             | com.nutanix.api.clustermgmt-java-client | 4.0.2-alpha-2    |
+| aiops        | Alerts and Resources                         | com.nutanix.api.aiops-java-client       | 4.0.2-alpha-1    |
+| storage      | Storage Containers                           | com.nutanix.api.storage-java-client     | 4.0.2-alpha-3    |
+| iam          | Identity and Access Management               | com.nutanix.api.iam-java-client         | 4.0.2-alpha-1    |
 | lcm          | Life Cycle Management                        | com.nutanix.api.lcm-java-client         | 4.0.1-alpha-1    |
 | files        | File Server Management                       | com.nutanix.api.files-java-client       | 4.0.1-alpha-2    |
+| networking   | AHV Networking                               | com.nutanix.api.networking-java-client  | 4.0.1-alpha.1    |
 
 # Project Structure
 Project will contain the following: 
