@@ -8,8 +8,8 @@ The Java client for Nutanix Aiops Versioned APIs is designed for Java client app
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a1
-- Package version: 4.0.2-alpha-1
+- API version: v4.0.a2
+- Package version: 4.0.3-alpha-2
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>aiops-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
+  <version>4.0.3-alpha-2</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:aiops-java-client:4.0.2-alpha-1")
+    implementation("com.nutanix.api:aiops-java-client:4.0.3-alpha-2")
 }
 ```
 
@@ -177,20 +177,26 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
 import com.nutanix.aio.java.client.ApiClient;
-import com.nutanix.aio.java.client.api.ClusterApi;
-import com.nutanix.dp1.aio.aiops.v4.clusterMetrics.ClusterListApiResponse;
+import com.nutanix.aio.java.client.api.StatsApi;
+import com.nutanix.dp1.aio.aiops.v4.stats.EntityListApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    ClusterApi clusterApi = new ClusterApi(client);
+    StatsApi statsApi = new StatsApi(client);
+    String sourceExtId = "ECd4Af6D-D0B1-3BaE-eb41-8E8Adc9bfeB4";
+    String extId = "e1fAaE66-9ef1-F5aD-4b7E-Fbb42fCBA8AB";
     int page = 0;
     int limit = 50;
     String null = "string_sample_data";
     String null = "string_sample_data";
-    ClusterListApiResponse clusterListApiResponse = clusterApi.listResourcesForAllClusters(page, limit, null, null);
+    int samplingInterval = 1;
+    Object statType = SOME_RAW_DATA;
+    String null = "string_sample_data";
+    String null = "string_sample_data";
+    EntityListApiResponse entityListApiResponse = statsApi.getEntityMetricsV4(sourceExtId, extId, page, limit, null, null, samplingInterval, statType, null, null);
   }
 }
 ```
@@ -199,7 +205,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=aiops&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=aiops&version=v4.0.a2&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
