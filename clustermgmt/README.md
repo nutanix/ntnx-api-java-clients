@@ -8,8 +8,8 @@ The Java client for Nutanix Clustermgmt Versioned APIs is designed for Java clie
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a2
-- Package version: 4.0.2-alpha-2
+- API version: v4.0.b1
+- Package version: 4.0.1-beta-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>clustermgmt-java-client</artifactId>
-  <version>4.0.2-alpha-2</version>
+  <version>4.0.1-beta-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:clustermgmt-java-client:4.0.2-alpha-2")
+    implementation("com.nutanix.api:clustermgmt-java-client:4.0.1-beta-1")
 }
 ```
 
@@ -110,8 +110,8 @@ public class Sample {
     // Configure the client
     // ...
     ClusterApi clusterApi = new ClusterApi(client);
-    String clusterExtId = "1B3629ec-e507-524a-BEdB-F9eF55b671af";
-    GetClusterResponse getClusterResponse = clusterApi.getCluster(clusterExtId);
+    String extId = "5690376d-eEAe-a8f1-cf5c-1Bbd7b9C7F32";
+    GetClusterResponse getClusterResponse = clusterApi.getCluster(extId);
   }
 }
 ```
@@ -146,17 +146,17 @@ public class Sample {
     // ...
     // perform GET call
     ClusterApi clusterApi = new ClusterApi(client);
-    String clusterExtId = "1B3629ec-e507-524a-BEdB-F9eF55b671af";
-    GetClusterResponse getClusterResponse = clusterApi.getCluster(clusterExtId);
+    String extId = "5690376d-eEAe-a8f1-cf5c-1Bbd7b9C7F32";
+    GetClusterResponse getClusterResponse = clusterApi.getCluster(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getClusterResponse);
     // ...
     // Perform update call with received E-Tag reference
-    ClusterEntity clusterEntity = (ClusterEntity) getClusterResponse.getData();
+    Cluster cluster = (Cluster) getClusterResponse.getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    clusterApi.updateCluster(clusterEntity, clusterExtId, opts);
+    clusterApi.updateCluster(clusterextId, , opts);
   }
 }
 
@@ -190,7 +190,9 @@ public class Sample {
     int limit = 50;
     String null = "string_sample_data";
     String null = "string_sample_data";
-    GetClustersResponse getClustersResponse = clusterApi.getClusters(page, limit, null, null);
+    String null = "string_sample_data";
+    String null = "string_sample_data";
+    GetClustersResponse getClustersResponse = clusterApi.getClusters(page, limit, null, null, null, null);
   }
 }
 ```
@@ -199,7 +201,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=clustermgmt&version=v4.0.a2&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=clustermgmt&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
