@@ -1,6 +1,6 @@
 # Java Client For Nutanix Iam Versioned APIs
 
-The Java client for Nutanix Iam Versioned APIs is designed for Java client application developers offering them simple and flexible access to APIs that identity and Access Management in Nutanix cluster.
+The Java client for Nutanix Iam Versioned APIs is designed for Java client application developers offering them simple and flexible access to APIs that iam desc placeholder.
 ## Features
 - Invoke Nutanix APIs with a simple interface.
 - Handle Authentication seamlessly.
@@ -8,8 +8,8 @@ The Java client for Nutanix Iam Versioned APIs is designed for Java client appli
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a1
-- Package version: 4.0.2-alpha-1
+- API version: v4.0.b1
+- Package version: 4.0.1-beta-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>iam-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
+  <version>4.0.1-beta-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:iam-java-client:4.0.2-alpha-1")
+    implementation("com.nutanix.api:iam-java-client:4.0.1-beta-1")
 }
 ```
 
@@ -110,7 +110,7 @@ public class Sample {
     // Configure the client
     // ...
     CertAuthProviderApi certAuthProviderApi = new CertAuthProviderApi(client);
-    String extId = "bc5eaFc6-2114-A1AC-EdDA-99b0eECeE4eb";
+    String extId = "DC7C89C2-8198-a0aC-aECf-def886ecFfa1";
     GetCertAuthProviderApiResponse getCertAuthProviderApiResponse = certAuthProviderApi.HandleGetCertAuthProvider(extId);
   }
 }
@@ -146,7 +146,7 @@ public class Sample {
     // ...
     // perform GET call
     CertAuthProviderApi certAuthProviderApi = new CertAuthProviderApi(client);
-    String extId = "bc5eaFc6-2114-A1AC-EdDA-99b0eECeE4eb";
+    String extId = "DC7C89C2-8198-a0aC-aECf-def886ecFfa1";
     GetCertAuthProviderApiResponse getCertAuthProviderApiResponse = certAuthProviderApi.HandleGetCertAuthProvider(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getCertAuthProviderApiResponse);
@@ -156,7 +156,7 @@ public class Sample {
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    certAuthProviderApi.HandleUpdateCertAuthProvider(certAuthProvider, extId, opts);
+    certAuthProviderApi.HandleUpdateCertAuthProvider(certAuthProviderextId, , opts);
   }
 }
 
@@ -198,7 +198,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=iam&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=iam&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
