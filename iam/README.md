@@ -110,7 +110,7 @@ public class Sample {
     // Configure the client
     // ...
     CertAuthProviderApi certAuthProviderApi = new CertAuthProviderApi(client);
-    String extId = "DC7C89C2-8198-a0aC-aECf-def886ecFfa1";
+    String extId = "C4b75C71-d59A-7b0F-10Bc-b7eeCEAD6C67";
     GetCertAuthProviderApiResponse getCertAuthProviderApiResponse = certAuthProviderApi.HandleGetCertAuthProvider(extId);
   }
 }
@@ -146,7 +146,7 @@ public class Sample {
     // ...
     // perform GET call
     CertAuthProviderApi certAuthProviderApi = new CertAuthProviderApi(client);
-    String extId = "DC7C89C2-8198-a0aC-aECf-def886ecFfa1";
+    String extId = "C4b75C71-d59A-7b0F-10Bc-b7eeCEAD6C67";
     GetCertAuthProviderApiResponse getCertAuthProviderApiResponse = certAuthProviderApi.HandleGetCertAuthProvider(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getCertAuthProviderApiResponse);
