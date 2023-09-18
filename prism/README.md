@@ -8,8 +8,8 @@ The Java client for Nutanix Prism Versioned APIs is designed for Java client app
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a1
-- Package version: 4.0.2-alpha-1
+- API version: v4.0.a2
+- Package version: 4.0.3-alpha-2
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>prism-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
+  <version>4.0.3-alpha-2</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:prism-java-client:4.0.2-alpha-1")
+    implementation("com.nutanix.api:prism-java-client:4.0.3-alpha-2")
 }
 ```
 
@@ -102,7 +102,7 @@ public class Sample {
 ```java
 import com.nutanix.pri.java.client.ApiClient;
 import com.nutanix.pri.java.client.api.SystemDefinedPoliciesApi;
-import com.nutanix.dp1.pri.prism.v4.policies.GetSdaPolicyApiResponse;
+import com.nutanix.dp1.pri.prism.v4.serviceability.GetSdaPolicyApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -110,9 +110,8 @@ public class Sample {
     // Configure the client
     // ...
     SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
-    String entityUid = "string_sample_data";
-    boolean globalConfig = true;
-    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(entityUid, globalConfig);
+    String extId = "string_sample_data";
+    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(extId);
   }
 }
 ```
@@ -138,7 +137,7 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.pri.java.client.ApiClient;
-import com.nutanix.dp1.pri.prism.v4.policies.GetSdaPolicyApiResponse;
+import com.nutanix.dp1.pri.prism.v4.serviceability.GetSdaPolicyApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -147,18 +146,17 @@ public class Sample {
     // ...
     // perform GET call
     SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
-    String entityUid = "string_sample_data";
-    boolean globalConfig = true;
-    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(entityUid, globalConfig);
+    String extId = "string_sample_data";
+    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag(getSdaPolicyApiResponse);
     // ...
     // Perform update call with received E-Tag reference
-    SystemDefined systemDefined = (SystemDefined) getSdaPolicyApiResponse.getData();
+    SystemDefinedPolicy systemDefinedPolicy = (SystemDefinedPolicy) getSdaPolicyApiResponse.getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    systemDefinedPoliciesApi.updateSdaPolicy(systemDefined, entityUid, opts);
+    systemDefinedPoliciesApi.updateSdaPolicy(systemDefinedPolicyextId, , opts);
   }
 }
 
@@ -180,7 +178,7 @@ List Options can be passed to list operations in order to perform pagination, fi
 ```java
 import com.nutanix.pri.java.client.ApiClient;
 import com.nutanix.pri.java.client.api.AlertsApi;
-import com.nutanix.dp1.pri.prism.v4.alerts.AlertListApiResponse;
+import com.nutanix.dp1.pri.prism.v4.serviceability.AlertListApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -201,7 +199,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.0.a2&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
