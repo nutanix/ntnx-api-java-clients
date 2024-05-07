@@ -8,8 +8,8 @@ The Java client for Nutanix Microseg Versioned APIs is designed for Java client 
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a1
-- Package version: 4.0.1-alpha-1
+- API version: v4.0.b1
+- Package version: 4.0.1-beta-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>microseg-java-client</artifactId>
-  <version>4.0.1-alpha-1</version>
+  <version>4.0.1-beta-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:microseg-java-client:4.0.1-alpha-1")
+    implementation("com.nutanix.api:microseg-java-client:4.0.1-beta-1")
 }
 ```
 
@@ -57,6 +57,7 @@ The Java client for Nutanix Microseg Versioned APIs can be configured with the f
 | retryInterval| Interval in milliseconds at which retry attempts are made                     | No       | 3000         |
 | connectTimeout| Connection timeout in milliseconds for all operations                        | No       | 30000        |
 | readTimeout| Read timeout in milliseconds for all operations                                 | No       | 30000        |
+| downloadDirectory| Directory where downloaded files will be stored                           | No       | current Working Directory|
 
 
 ### Sample Configuration
@@ -102,7 +103,7 @@ public class Sample {
 ```java
 import com.nutanix.mic.java.client.ApiClient;
 import com.nutanix.mic.java.client.api.AddressGroupsApi;
-import com.nutanix.dp1.mic.microseg.v4.config.AddressGroupGetResponse;
+import com.nutanix.dp1.mic.microseg.v4.config.GetAddressGroupApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -111,7 +112,7 @@ public class Sample {
     // ...
     AddressGroupsApi addressGroupsApi = new AddressGroupsApi(client);
     String extId = "string_sample_data";
-    AddressGroupGetResponse addressGroupGetResponse = addressGroupsApi.getAddressGroupByExtId(extId);
+    GetAddressGroupApiResponse getAddressGroupApiResponse = addressGroupsApi.getAddressGroupById(extId);
   }
 }
 ```
@@ -137,7 +138,7 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.mic.java.client.ApiClient;
-import com.nutanix.dp1.mic.microseg.v4.config.AddressGroupGetResponse;
+import com.nutanix.dp1.mic.microseg.v4.config.GetAddressGroupApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -147,16 +148,16 @@ public class Sample {
     // perform GET call
     AddressGroupsApi addressGroupsApi = new AddressGroupsApi(client);
     String extId = "string_sample_data";
-    AddressGroupGetResponse addressGroupGetResponse = addressGroupsApi.getAddressGroupByExtId(extId);
+    GetAddressGroupApiResponse getAddressGroupApiResponse = addressGroupsApi.getAddressGroupById(extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(addressGroupGetResponse);
+    final String eTagHeader = ApiClient.getEtag(getAddressGroupApiResponse);
     // ...
     // Perform update call with received E-Tag reference
-    AddressGroup addressGroup = (AddressGroup) addressGroupGetResponse.getData();
+    AddressGroup addressGroup = (AddressGroup) getAddressGroupApiResponse.getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    addressGroupsApi.updateAddressGroupByExtId(addressGroupextId, , opts);
+    addressGroupsApi.updateAddressGroupById(addressGroupextId, , opts);
   }
 }
 
@@ -171,14 +172,14 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 | $limit    | specifies the total number of records returned in the result set. Must be a positive integer between 0 and 100. Any number out of this range will lead to a validation error. If the limit is not provided a default value of 50 records will be returned in the result set|
 | $filter   | allows clients to filter a collection of resources. The expression specified with $filter is evaluated for each resource in the collection, and only items where the expression evaluates to true are included in the response. Expression specified with the $filter must conform to the [OData V4.01 URL](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part2-url-conventions.html#sec_SystemQueryOptionfilter) conventions. |
 | $orderby  | allows clients to specify the sort criteria for the returned list of objects. Resources can be sorted in ascending order using asc or descending order using desc. If asc or desc are not specified the resources will be sorted in ascending order by default. For example, 'orderby=templateName desc' would get all templates sorted by templateName in desc order. |
-| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e. *), then all properties on the matching resource will be returned. |
-| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expand item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Allowed system query options are $filter,$select, $orderby. |
+| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e., *), then all properties on the matching resource will be returned. |
+| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expanded item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Permissible system query options are $filter,$select and $orderby. |
 
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
 import com.nutanix.mic.java.client.ApiClient;
 import com.nutanix.mic.java.client.api.AddressGroupsApi;
-import com.nutanix.dp1.mic.microseg.v4.config.AddressGroupListResponse;
+import com.nutanix.dp1.mic.microseg.v4.config.ListAddressGroupsApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -190,7 +191,8 @@ public class Sample {
     int limit = 50;
     String null = "string_sample_data";
     String null = "string_sample_data";
-    AddressGroupListResponse addressGroupListResponse = addressGroupsApi.listAddressGroups(page, limit, null, null);
+    String null = "string_sample_data";
+    ListAddressGroupsApiResponse listAddressGroupsApiResponse = addressGroupsApi.listAddressGroups(page, limit, null, null, null);
   }
 }
 ```
@@ -199,7 +201,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=microseg&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=microseg&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
