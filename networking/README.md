@@ -9,7 +9,7 @@ The Java client for Nutanix Networking Versioned APIs is designed for Java clien
 ## Version
 
 - API version: v4.0.b1
-- Package version: 4.0.1-beta-1
+- Package version: 4.0.2-beta-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>networking-java-client</artifactId>
-  <version>4.0.1-beta-1</version>
+  <version>4.0.2-beta-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:networking-java-client:4.0.1-beta-1")
+    implementation("com.nutanix.api:networking-java-client:4.0.2-beta-1")
 }
 ```
 
@@ -57,6 +57,7 @@ The Java client for Nutanix Networking Versioned APIs can be configured with the
 | retryInterval| Interval in milliseconds at which retry attempts are made                     | No       | 3000         |
 | connectTimeout| Connection timeout in milliseconds for all operations                        | No       | 30000        |
 | readTimeout| Read timeout in milliseconds for all operations                                 | No       | 30000        |
+| downloadDirectory| Directory where downloaded files will be stored                           | No       | current Working Directory|
 
 
 ### Sample Configuration
@@ -171,27 +172,27 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 | $limit    | specifies the total number of records returned in the result set. Must be a positive integer between 0 and 100. Any number out of this range will lead to a validation error. If the limit is not provided a default value of 50 records will be returned in the result set|
 | $filter   | allows clients to filter a collection of resources. The expression specified with $filter is evaluated for each resource in the collection, and only items where the expression evaluates to true are included in the response. Expression specified with the $filter must conform to the [OData V4.01 URL](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part2-url-conventions.html#sec_SystemQueryOptionfilter) conventions. |
 | $orderby  | allows clients to specify the sort criteria for the returned list of objects. Resources can be sorted in ascending order using asc or descending order using desc. If asc or desc are not specified the resources will be sorted in ascending order by default. For example, 'orderby=templateName desc' would get all templates sorted by templateName in desc order. |
-| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e. *), then all properties on the matching resource will be returned. |
-| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expand item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Allowed system query options are $filter,$select, $orderby. |
+| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e., *), then all properties on the matching resource will be returned. |
+| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expanded item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Permissible system query options are $filter,$select and $orderby. |
 
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
 import com.nutanix.net.java.client.ApiClient;
-import com.nutanix.net.java.client.api.BgpSessionApi;
-import com.nutanix.dp1.net.networking.v4.config.BgpSessionListApiResponse;
+import com.nutanix.net.java.client.api.BgpSessionsApi;
+import com.nutanix.dp1.net.networking.v4.config.ListBgpSessionsApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    BgpSessionApi bgpSessionApi = new BgpSessionApi(client);
+    BgpSessionsApi bgpSessionsApi = new BgpSessionsApi(client);
     int page = 0;
     int limit = 50;
     String null = "string_sample_data";
     String null = "string_sample_data";
     String null = "string_sample_data";
-    BgpSessionListApiResponse bgpSessionListApiResponse = bgpSessionApi.listBgpSessions(page, limit, null, null, null);
+    ListBgpSessionsApiResponse listBgpSessionsApiResponse = bgpSessionsApi.listBgpSessions(page, limit, null, null, null);
   }
 }
 ```
