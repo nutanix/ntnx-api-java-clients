@@ -8,8 +8,8 @@ The Java client for Nutanix Objects Storage Management APIs is designed for Java
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a2
-- Package version: 4.0.1-alpha-2
+- API version: v4.0.b1
+- Package version: 4.0.1-beta-1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>objects-java-client</artifactId>
-  <version>4.0.1-alpha-2</version>
+  <version>4.0.1-beta-1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:objects-java-client:4.0.1-alpha-2")
+    implementation("com.nutanix.api:objects-java-client:4.0.1-beta-1")
 }
 ```
 
@@ -77,13 +77,35 @@ public class Sample {
 ```
 
 ### Authentication
-Nutanix APIs currently support HTTP Basic Authentication only, and the client can be configured using the username and password parameters to send Basic headers along with every request.
+Nutanix APIs currently support two type of authentication schemes:
+
+- **HTTP Basic Authentication**
+      - The Java client can be configured using the username and password parameters to send Basic headers along with every request.
+- **API Key Authentication**
+      - The Java client can be configured to set an API key to send "**X-ntnx-api-key**" header with every request.
+  ```java
+  import com.nutanix.obj.java.client.ApiClient;
+
+  public class Sample {
+    public void configureClient() {
+      ApiClient client = new ApiClient();
+      client.setApiKey("abcde12345");
+    }
+  }
+  ```
+
+
 ### Retry Mechanism
 The client can be configured to retry requests that fail with the following status codes. The numbers of seconds before which the next retry is attempted is determined by the retryInterval:
 
 - [408 - Request Timeout](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408)
+- [429 - Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
 - [502 - Bad Gateway](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)
 - [503 - Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503)
+
+The client will also redirect requests that fail with [302 - Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302) to the new location specified in the response header `Location`.
+! Note : Within Java SDK maximum retry attempts and maximum redirect attempts are limited by the same variable maxRetryAttempts.
+
 ```java
 import com.nutanix.obj.java.client.ApiClient;
 
@@ -91,7 +113,7 @@ public class Sample {
   public void configureClient() {
     ApiClient client = new ApiClient();
     client.setMaxRetryAttempts(5); // Max retry attempts while reconnecting on a loss of connection
-    client.setRetryInterval(5000); // Interval in ms to use during retry attempts
+    client.setRetryInterval(5000); // Interval in ms to use during retry or redirection attempts
   }
 }
 ```
@@ -103,7 +125,7 @@ public class Sample {
 ```java
 import com.nutanix.obj.java.client.ApiClient;
 import com.nutanix.obj.java.client.api.ObjectStoresApi;
-import com.nutanix.dp1.obj.objects.v4.operations.ObjectstoreApiResponse;
+import com.nutanix.dp1.obj.objects.v4.config.GetObjectstoreApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -111,9 +133,8 @@ public class Sample {
     // Configure the client
     // ...
     ObjectStoresApi objectStoresApi = new ObjectStoresApi(client);
-    String extId = "a5ef48Ba-cdEB-A2e9-17aB-aCCa7DCFFBBc";
-    String null = "string_sample_data";
-    ObjectstoreApiResponse objectstoreApiResponse = objectStoresApi.GetObjectstore(extId, null);
+    String extId = "1Dbb63C3-0BCd-Caed-BcFE-3DAcD7FCb30B";
+      = objectStoresApi.getObjectstoreById(extId);
   }
 }
 ```
@@ -139,7 +160,7 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.obj.java.client.ApiClient;
-import com.nutanix.dp1.obj.objects.v4.operations.ObjectstoreApiResponse;
+import com.nutanix.dp1.obj.objects.v4.config.GetObjectstoreApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -148,18 +169,17 @@ public class Sample {
     // ...
     // perform GET call
     ObjectStoresApi objectStoresApi = new ObjectStoresApi(client);
-    String extId = "a5ef48Ba-cdEB-A2e9-17aB-aCCa7DCFFBBc";
-    String null = "string_sample_data";
-    ObjectstoreApiResponse objectstoreApiResponse = objectStoresApi.GetObjectstore(extId, null);
+    String extId = "1Dbb63C3-0BCd-Caed-BcFE-3DAcD7FCb30B";
+      = objectStoresApi.getObjectstoreById(extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(objectstoreApiResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
     // Perform update call with received E-Tag reference
-    Objectstore objectstore = (Objectstore) objectstoreApiResponse.getData();
+    ObjectStore objectStore = (ObjectStore) .getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    objectStoresApi.UpdateObjectstore(objectstoreextId, , opts);
+    objectStoresApi.updateObjectstoreById(objectStoreextId, , opts);
   }
 }
 
@@ -181,7 +201,7 @@ List Options can be passed to list operations in order to perform pagination, fi
 ```java
 import com.nutanix.obj.java.client.ApiClient;
 import com.nutanix.obj.java.client.api.ObjectStoresApi;
-import com.nutanix.dp1.obj.objects.v4.operations.ObjectstoreListApiResponse;
+import com.nutanix.dp1.obj.objects.v4.config.ListObjectstoresApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -195,7 +215,7 @@ public class Sample {
     String null = "string_sample_data";
     String null = "string_sample_data";
     String null = "string_sample_data";
-    ObjectstoreListApiResponse objectstoreListApiResponse = objectStoresApi.GetObjectstores(page, limit, null, null, null, null);
+      = objectStoresApi.listObjectstores(page, limit, null, null, null, null);
   }
 }
 ```
@@ -204,10 +224,10 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=objects&version=v4.0.a2&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=objects&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
-This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
+This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
 
 ## Contact us
 In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com)
