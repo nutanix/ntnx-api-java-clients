@@ -1,6 +1,6 @@
-# Java Client For Nutanix VMM APIs
+# Java Client For Nutanix Virtual Machine Management APIs
 
-The Java client for Nutanix VMM APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage the life-cycle of virtual machines hosted on Nutanix.
+The Java client for Nutanix Virtual Machine Management APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage the life-cycle of virtual machines hosted on Nutanix.
 ## Features
 - Invoke Nutanix APIs with a simple interface.
 - Handle Authentication seamlessly.
@@ -8,8 +8,8 @@ The Java client for Nutanix VMM APIs is designed for Java client application dev
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.b1
-- Package version: 4.0.1-beta-1
+- API version: v4.0
+- Package version: 4.0.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>vmm-java-client</artifactId>
-  <version>4.0.1-beta-1</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
@@ -36,13 +36,13 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:vmm-java-client:4.0.1-beta-1")
+    implementation("com.nutanix.api:vmm-java-client:4.0.1")
 }
 ```
 
 ## Configuration
 
-The Java client for Nutanix VMM APIs can be configured with the following parameters
+The Java client for Nutanix Virtual Machine Management APIs can be configured with the following parameters
 
 | Parameter | Description                                                                      | Required | Default Value|
 |-----------|----------------------------------------------------------------------------------|----------|--------------|
@@ -77,13 +77,35 @@ public class Sample {
 ```
 
 ### Authentication
-Nutanix APIs currently support HTTP Basic Authentication only, and the client can be configured using the username and password parameters to send Basic headers along with every request.
+Nutanix APIs currently support two type of authentication schemes:
+
+- **HTTP Basic Authentication**
+      - The Java client can be configured using the username and password parameters to send Basic headers along with every request.
+- **API Key Authentication**
+      - The Java client can be configured to set an API key to send "**X-ntnx-api-key**" header with every request.
+  ```java
+  import com.nutanix.vmm.java.client.ApiClient;
+
+  public class Sample {
+    public void configureClient() {
+      ApiClient client = new ApiClient();
+      client.setApiKey("abcde12345");
+    }
+  }
+  ```
+
+
 ### Retry Mechanism
 The client can be configured to retry requests that fail with the following status codes. The numbers of seconds before which the next retry is attempted is determined by the retryInterval:
 
 - [408 - Request Timeout](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408)
+- [429 - Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
 - [502 - Bad Gateway](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)
 - [503 - Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503)
+
+The client will also redirect requests that fail with [302 - Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302) to the new location specified in the response header `Location`.
+! Note : Within Java SDK maximum retry attempts and maximum redirect attempts are limited by the same variable maxRetryAttempts.
+
 ```java
 import com.nutanix.vmm.java.client.ApiClient;
 
@@ -91,7 +113,7 @@ public class Sample {
   public void configureClient() {
     ApiClient client = new ApiClient();
     client.setMaxRetryAttempts(5); // Max retry attempts while reconnecting on a loss of connection
-    client.setRetryInterval(5000); // Interval in ms to use during retry attempts
+    client.setRetryInterval(5000); // Interval in ms to use during retry or redirection attempts
   }
 }
 ```
@@ -111,8 +133,8 @@ public class Sample {
     // Configure the client
     // ...
     ImagesApi imagesApi = new ImagesApi(client);
-    String extId = "B7AFd5Ad-eBe9-Ee0c-2b2A-be1Ff4F5beFa";
-    GetImageApiResponse getImageApiResponse = imagesApi.getImageById(extId);
+    String extId = "D9cdF3F7-2cfF-dF40-EE7f-a4E39bAAe25D";
+      = imagesApi.getImageById(extId);
   }
 }
 ```
@@ -147,13 +169,13 @@ public class Sample {
     // ...
     // perform GET call
     ImagesApi imagesApi = new ImagesApi(client);
-    String extId = "B7AFd5Ad-eBe9-Ee0c-2b2A-be1Ff4F5beFa";
-    GetImageApiResponse getImageApiResponse = imagesApi.getImageById(extId);
+    String extId = "D9cdF3F7-2cfF-dF40-EE7f-a4E39bAAe25D";
+      = imagesApi.getImageById(extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(getImageApiResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
     // Perform update call with received E-Tag reference
-    Image image = (Image) getImageApiResponse.getData();
+    Image image = (Image) .getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
@@ -192,7 +214,7 @@ public class Sample {
     String null = "string_sample_data";
     String null = "string_sample_data";
     String null = "string_sample_data";
-    ListImagesApiResponse listImagesApiResponse = imagesApi.listImages(page, limit, null, null, null);
+      = imagesApi.listImages(page, limit, null, null, null);
   }
 }
 ```
@@ -201,10 +223,10 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=vmm&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=vmm&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
-This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
+This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
 
 ## Contact us
 In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com)
