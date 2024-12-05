@@ -1,6 +1,6 @@
-# Java Client For Nutanix Monitoring Versioned APIs
+# Java Client For Nutanix Monitoring APIs
 
-The Java client for Nutanix Monitoring Versioned APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage Alerts, Alert policies, Events and Audits.
+The Java client for Nutanix Monitoring APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage Alerts, Alert policies, Events and Audits.
 ## Features
 - Invoke Nutanix APIs with a simple interface.
 - Handle Authentication seamlessly.
@@ -8,8 +8,8 @@ The Java client for Nutanix Monitoring Versioned APIs is designed for Java clien
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.b1
-- Package version: 4.0.1-beta-1
+- API version: v4.0
+- Package version: 4.0.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>monitoring-java-client</artifactId>
-  <version>4.0.1-beta-1</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
@@ -36,13 +36,13 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:monitoring-java-client:4.0.1-beta-1")
+    implementation("com.nutanix.api:monitoring-java-client:4.0.1")
 }
 ```
 
 ## Configuration
 
-The Java client for Nutanix Monitoring Versioned APIs can be configured with the following parameters
+The Java client for Nutanix Monitoring APIs can be configured with the following parameters
 
 | Parameter | Description                                                                      | Required | Default Value|
 |-----------|----------------------------------------------------------------------------------|----------|--------------|
@@ -77,13 +77,35 @@ public class Sample {
 ```
 
 ### Authentication
-Nutanix APIs currently support HTTP Basic Authentication only, and the client can be configured using the username and password parameters to send Basic headers along with every request.
+Nutanix APIs currently support two type of authentication schemes:
+
+- **HTTP Basic Authentication**
+      - The Java client can be configured using the username and password parameters to send Basic headers along with every request.
+- **API Key Authentication**
+      - The Java client can be configured to set an API key to send "**X-ntnx-api-key**" header with every request.
+  ```java
+  import com.nutanix.mon.java.client.ApiClient;
+
+  public class Sample {
+    public void configureClient() {
+      ApiClient client = new ApiClient();
+      client.setApiKey("abcde12345");
+    }
+  }
+  ```
+
+
 ### Retry Mechanism
 The client can be configured to retry requests that fail with the following status codes. The numbers of seconds before which the next retry is attempted is determined by the retryInterval:
 
 - [408 - Request Timeout](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408)
+- [429 - Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
 - [502 - Bad Gateway](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)
 - [503 - Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503)
+
+The client will also redirect requests that fail with [302 - Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302) to the new location specified in the response header `Location`.
+! Note : Within Java SDK maximum retry attempts and maximum redirect attempts are limited by the same variable maxRetryAttempts.
+
 ```java
 import com.nutanix.mon.java.client.ApiClient;
 
@@ -91,7 +113,7 @@ public class Sample {
   public void configureClient() {
     ApiClient client = new ApiClient();
     client.setMaxRetryAttempts(5); // Max retry attempts while reconnecting on a loss of connection
-    client.setRetryInterval(5000); // Interval in ms to use during retry attempts
+    client.setRetryInterval(5000); // Interval in ms to use during retry or redirection attempts
   }
 }
 ```
@@ -101,19 +123,19 @@ public class Sample {
 ### Invoking an operation
 
 ```java
-// this sample code is not usable directly for real use-case
-
 import com.nutanix.mon.java.client.ApiClient;
-import com.nutanix.mon.java.client.api.SampleApi;
+import com.nutanix.mon.java.client.api.SystemDefinedPoliciesApi;
+import com.nutanix.dp1.mon.monitoring.v4.serviceability.GetClusterConfigApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi sampleApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = sampleApi.getSampleByExtId(extId);
+    SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
+    String systemDefinedPolicyExtId = "36";
+    String extId = "9a3feE23-Eccb-d6E4-Aca2-5FaE5ecAbdc2";
+      = systemDefinedPoliciesApi.getClusterConfigById(systemDefinedPolicyExtId, extId);
   }
 }
 ```
@@ -139,25 +161,27 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.mon.java.client.ApiClient;
-
-
-// this sample code is not usable directly for real use-case
+import com.nutanix.dp1.mon.monitoring.v4.serviceability.GetClusterConfigApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi samplesApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = samplesApi.getSampleByExtId(extId);
+    // perform GET call
+    SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
+    String systemDefinedPolicyExtId = "36";
+    String extId = "9a3feE23-Eccb-d6E4-Aca2-5FaE5ecAbdc2";
+      = systemDefinedPoliciesApi.getClusterConfigById(systemDefinedPolicyExtId, extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(sampleResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
-    Sample body = (Sample) sampleResponse.getData();
+    // Perform update call with received E-Tag reference
+    ClusterConfig clusterConfig = (ClusterConfig) .getData();
+    // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    samplesApi.updateSampleByExtId(body,extId,opts);
+    systemDefinedPoliciesApi.updateClusterConfigById(clusterConfigsystemDefinedPolicyExtId, extId, , opts);
   }
 }
 
@@ -192,7 +216,7 @@ public class Sample {
     String null = "string_sample_data";
     String null = "string_sample_data";
     String null = "string_sample_data";
-    ListAlertsApiResponse listAlertsApiResponse = alertsApi.listAlerts(page, limit, null, null, null);
+      = alertsApi.listAlerts(page, limit, null, null, null);
   }
 }
 ```
@@ -201,10 +225,10 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=monitoring&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=monitoring&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
-This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
+This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
 
 ## Contact us
 In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com)
