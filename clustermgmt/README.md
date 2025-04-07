@@ -9,7 +9,7 @@ The Java client for Nutanix Cluster Management APIs is designed for Java client 
 ## Version
 
 - API version: v4.0
-- Package version: 4.0.1
+- Package version: 4.0.2
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>clustermgmt-java-client</artifactId>
-  <version>4.0.1</version>
+  <version>4.0.2</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:clustermgmt-java-client:4.0.1")
+    implementation("com.nutanix.api:clustermgmt-java-client:4.0.2")
 }
 ```
 
@@ -133,7 +133,7 @@ public class Sample {
     // Configure the client
     // ...
     ClustersApi clustersApi = new ClustersApi(client);
-    String extId = "c6aCd8Fb-Cace-FCeA-9bC0-E0Af64d6Bf4e";
+    String extId = "24e65DEa-6abc-EFcD-3AD5-607deDDC555F";
     String null = "string_sample_data";
       = clustersApi.getClusterById(extId, null);
   }
@@ -170,7 +170,7 @@ public class Sample {
     // ...
     // perform GET call
     ClustersApi clustersApi = new ClustersApi(client);
-    String extId = "c6aCd8Fb-Cace-FCeA-9bC0-E0Af64d6Bf4e";
+    String extId = "24e65DEa-6abc-EFcD-3AD5-607deDDC555F";
     String null = "string_sample_data";
       = clustersApi.getClusterById(extId, null);
     // Extract E-Tag Header
