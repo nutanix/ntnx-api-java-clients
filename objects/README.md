@@ -8,8 +8,8 @@ The Java client for Nutanix Objects Storage Management APIs is designed for Java
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.b1
-- Package version: 4.0.1-beta-1
+- API version: v4.0
+- Package version: 4.0.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>objects-java-client</artifactId>
-  <version>4.0.1-beta-1</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:objects-java-client:4.0.1-beta-1")
+    implementation("com.nutanix.api:objects-java-client:4.0.1")
 }
 ```
 
@@ -133,7 +133,7 @@ public class Sample {
     // Configure the client
     // ...
     ObjectStoresApi objectStoresApi = new ObjectStoresApi(client);
-    String extId = "1Dbb63C3-0BCd-Caed-BcFE-3DAcD7FCb30B";
+    String extId = "8Ee8Fdf9-ADcC-71Db-ef6C-eDAFB7EE9BAb";
       = objectStoresApi.getObjectstoreById(extId);
   }
 }
@@ -169,7 +169,7 @@ public class Sample {
     // ...
     // perform GET call
     ObjectStoresApi objectStoresApi = new ObjectStoresApi(client);
-    String extId = "1Dbb63C3-0BCd-Caed-BcFE-3DAcD7FCb30B";
+    String extId = "8Ee8Fdf9-ADcC-71Db-ef6C-eDAFB7EE9BAb";
       = objectStoresApi.getObjectstoreById(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag();
@@ -224,7 +224,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=objects&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=objects&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
