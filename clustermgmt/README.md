@@ -8,8 +8,8 @@ The Java client for Nutanix Cluster Management APIs is designed for Java client 
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0
-- Package version: 4.0.2
+- API version: v4.1
+- Package version: 4.1.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>clustermgmt-java-client</artifactId>
-  <version>4.0.2</version>
+  <version>4.1.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:clustermgmt-java-client:4.0.2")
+    implementation("com.nutanix.api:clustermgmt-java-client:4.1.1")
 }
 ```
 
@@ -133,9 +133,9 @@ public class Sample {
     // Configure the client
     // ...
     ClustersApi clustersApi = new ClustersApi(client);
-    String extId = "24e65DEa-6abc-EFcD-3AD5-607deDDC555F";
-    String null = "string_sample_data";
-      = clustersApi.getClusterById(extId, null);
+    String extId = "84E879Ac-FfA2-A1F4-8bf4-8e8fFaa46f81";
+    String expand = null;
+      = clustersApi.getClusterById(extId, expand);
   }
 }
 ```
@@ -170,9 +170,9 @@ public class Sample {
     // ...
     // perform GET call
     ClustersApi clustersApi = new ClustersApi(client);
-    String extId = "24e65DEa-6abc-EFcD-3AD5-607deDDC555F";
-    String null = "string_sample_data";
-      = clustersApi.getClusterById(extId, null);
+    String extId = "84E879Ac-FfA2-A1F4-8bf4-8e8fFaa46f81";
+    String expand = null;
+      = clustersApi.getClusterById(extId, expand);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag();
     // ...
@@ -213,11 +213,11 @@ public class Sample {
     DisksApi disksApi = new DisksApi(client);
     int page = 0;
     int limit = 50;
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-      = disksApi.listDisks(page, limit, null, null, null, null);
+    String filter = null;
+    String orderby = null;
+    String apply = null;
+    String select = null;
+      = disksApi.listDisks(page, limit, filter, orderby, apply, select);
   }
 }
 ```
@@ -226,7 +226,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=clustermgmt&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=clustermgmt&version=v4.1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
