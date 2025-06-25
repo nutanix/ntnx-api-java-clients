@@ -8,8 +8,8 @@ The Java client for Nutanix Data Protection APIs is designed for Java client app
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0
-- Package version: 4.0.1
+- API version: v4.1
+- Package version: 4.1.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>dataprotection-java-client</artifactId>
-  <version>4.0.1</version>
+  <version>4.1.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:dataprotection-java-client:4.0.1")
+    implementation("com.nutanix.api:dataprotection-java-client:4.1.1")
 }
 ```
 
@@ -123,19 +123,18 @@ public class Sample {
 ### Invoking an operation
 
 ```java
-// this sample code is not usable directly for real use-case
-
 import com.nutanix.dat.java.client.ApiClient;
-import com.nutanix.dat.java.client.api.SampleApi;
+import com.nutanix.dat.java.client.api.ConsistencyGroupsApi;
+import com.nutanix.dp1.dat.dataprotection.v4.config.GetConsistencyGroupApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi sampleApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = sampleApi.getSampleByExtId(extId);
+    ConsistencyGroupsApi consistencyGroupsApi = new ConsistencyGroupsApi(client);
+    String extId = "beBcaCDc-Eea0-af9C-b759-2D07Bc2EBed4";
+      = consistencyGroupsApi.getConsistencyGroupById(extId);
   }
 }
 ```
@@ -161,24 +160,26 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.dat.java.client.ApiClient;
-
-// this sample code is not usable directly for real use-case
+import com.nutanix.dp1.dat.dataprotection.v4.config.GetConsistencyGroupApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi samplesApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = samplesApi.getSampleByExtId(extId);
+    // perform GET call
+    ConsistencyGroupsApi consistencyGroupsApi = new ConsistencyGroupsApi(client);
+    String extId = "beBcaCDc-Eea0-af9C-b759-2D07Bc2EBed4";
+      = consistencyGroupsApi.getConsistencyGroupById(extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(sampleResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
-    Sample body = (Sample) sampleResponse.getData();
+    // Perform update call with received E-Tag reference
+    ConsistencyGroup consistencyGroup = (ConsistencyGroup) .getData();
+    // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    samplesApi.updateSampleByExtId(body,extId,opts);
+    consistencyGroupsApi.updateConsistencyGroupById(consistencyGroupextId, , opts);
   }
 }
 
@@ -198,25 +199,22 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
-// this sample code is not usable directly for real use-case
-
 import com.nutanix.dat.java.client.ApiClient;
-import com.nutanix.dat.java.client.api.SampleApi;
+import com.nutanix.dat.java.client.api.ConsistencyGroupsApi;
+import com.nutanix.dp1.dat.dataprotection.v4.config.ListConsistencyGroupsApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi sampleApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = sampleApi.listSample(pageValue,    //$page
-                                                            limitValue,   //$limit
-                                                            filterValue,  //$filter
-                                                            orderbyValue, //$orderby
-                                                            selectValue,  //$select
-                                                            expandValue  //$expand
-                                                           );
+    ConsistencyGroupsApi consistencyGroupsApi = new ConsistencyGroupsApi(client);
+    int page = 0;
+    int limit = 50;
+    String filter = null;
+    String orderby = null;
+    String select = null;
+      = consistencyGroupsApi.listConsistencyGroups(page, limit, filter, orderby, select);
   }
 }
 ```
@@ -225,7 +223,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=dataprotection&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=dataprotection&version=v4.1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
