@@ -8,8 +8,8 @@ The Java client for Nutanix Security APIs is designed for Java client applicatio
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.b1
-- Package version: 4.0.1-beta-1
+- API version: v4.0
+- Package version: 4.0.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>security-java-client</artifactId>
-  <version>4.0.1-beta-1</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:security-java-client:4.0.1-beta-1")
+    implementation("com.nutanix.api:security-java-client:4.0.1")
 }
 ```
 
@@ -123,19 +123,18 @@ public class Sample {
 ### Invoking an operation
 
 ```java
-// this sample code is not usable directly for real use-case
-
 import com.nutanix.sec.java.client.ApiClient;
-import com.nutanix.sec.java.client.api.SampleApi;
+import com.nutanix.sec.java.client.api.CredentialsApi;
+import com.nutanix.dp1.sec.security.v4.config.GetCredentialApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi sampleApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = sampleApi.getSampleByExtId(extId);
+    CredentialsApi credentialsApi = new CredentialsApi(client);
+    String extId = "A3E125bC-B4EA-dA59-7D4b-7AfdeEcc45ef";
+      = credentialsApi.getCredentialById(extId);
   }
 }
 ```
@@ -161,24 +160,26 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.sec.java.client.ApiClient;
-
-// this sample code is not usable directly for real use-case
+import com.nutanix.dp1.sec.security.v4.config.GetCredentialApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi samplesApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = samplesApi.getSampleByExtId(extId);
+    // perform GET call
+    CredentialsApi credentialsApi = new CredentialsApi(client);
+    String extId = "A3E125bC-B4EA-dA59-7D4b-7AfdeEcc45ef";
+      = credentialsApi.getCredentialById(extId);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(sampleResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
-    Sample body = (Sample) sampleResponse.getData();
+    // Perform update call with received E-Tag reference
+    Credential credential = (Credential) .getData();
+    // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    samplesApi.updateSampleByExtId(body,extId,opts);
+    credentialsApi.updateCredentialById(credentialextId, , opts);
   }
 }
 
@@ -198,25 +199,22 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
-// this sample code is not usable directly for real use-case
-
 import com.nutanix.sec.java.client.ApiClient;
-import com.nutanix.sec.java.client.api.SampleApi;
+import com.nutanix.sec.java.client.api.CredentialsApi;
+import com.nutanix.dp1.sec.security.v4.config.ListCredentialsApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SampleApi sampleApi = new SampleApi(client);
-    final String extId = '66673023168b486898d76bc27e5ce9c2';
-    SampleGetResponse sampleResponse = sampleApi.listSample(pageValue,    //$page
-                                                            limitValue,   //$limit
-                                                            filterValue,  //$filter
-                                                            orderbyValue, //$orderby
-                                                            selectValue,  //$select
-                                                            expandValue  //$expand
-                                                           );
+    CredentialsApi credentialsApi = new CredentialsApi(client);
+    int page = 0;
+    int limit = 50;
+    String filter = null;
+    String orderby = null;
+    String select = null;
+      = credentialsApi.listCredentials(page, limit, filter, orderby, select);
   }
 }
 ```
@@ -225,7 +223,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=security&version=v4.0.b1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=security&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
