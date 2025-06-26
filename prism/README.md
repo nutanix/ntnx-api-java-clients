@@ -8,8 +8,8 @@ The Java client for Nutanix Prism APIs is designed for Java client application d
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0
-- Package version: 4.0.1
+- API version: v4.1
+- Package version: 4.1.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>prism-java-client</artifactId>
-  <version>4.0.1</version>
+  <version>4.1.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:prism-java-client:4.0.1")
+    implementation("com.nutanix.api:prism-java-client:4.1.1")
 }
 ```
 
@@ -133,9 +133,9 @@ public class Sample {
     // Configure the client
     // ...
     CategoriesApi categoriesApi = new CategoriesApi(client);
-    String extId = "ee5FF680-cDe1-5bC6-Bd2f-3fdCcDdbacAF";
-    String null = "string_sample_data";
-      = categoriesApi.getCategoryById(extId, null);
+    String extId = "4dbFF9AB-D50b-02EF-c3Fe-1f3adFACcc09";
+    String expand = null;
+      = categoriesApi.getCategoryById(extId, expand);
   }
 }
 ```
@@ -170,9 +170,9 @@ public class Sample {
     // ...
     // perform GET call
     CategoriesApi categoriesApi = new CategoriesApi(client);
-    String extId = "ee5FF680-cDe1-5bC6-Bd2f-3fdCcDdbacAF";
-    String null = "string_sample_data";
-      = categoriesApi.getCategoryById(extId, null);
+    String extId = "4dbFF9AB-D50b-02EF-c3Fe-1f3adFACcc09";
+    String expand = null;
+      = categoriesApi.getCategoryById(extId, expand);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag();
     // ...
@@ -213,10 +213,10 @@ public class Sample {
     BatchesApi batchesApi = new BatchesApi(client);
     int page = 0;
     int limit = 50;
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-      = batchesApi.listBatches(page, limit, null, null, null);
+    String filter = null;
+    String orderby = null;
+    String select = null;
+      = batchesApi.listBatches(page, limit, filter, orderby, select);
   }
 }
 ```
@@ -225,7 +225,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.0&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
