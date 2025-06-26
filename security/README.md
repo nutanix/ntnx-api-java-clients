@@ -133,7 +133,7 @@ public class Sample {
     // Configure the client
     // ...
     CredentialsApi credentialsApi = new CredentialsApi(client);
-    String extId = "dffaF25d-3041-FEec-DA54-fdA8c1bABAfc";
+    String extId = "C0cF1ED4-Ae3d-dbEd-D1DF-ABcBFaf0F3A1";
       = credentialsApi.getCredentialById(extId);
   }
 }
@@ -169,7 +169,7 @@ public class Sample {
     // ...
     // perform GET call
     CredentialsApi credentialsApi = new CredentialsApi(client);
-    String extId = "dffaF25d-3041-FEec-DA54-fdA8c1bABAfc";
+    String extId = "C0cF1ED4-Ae3d-dbEd-D1DF-ABcBFaf0F3A1";
       = credentialsApi.getCredentialById(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag();
