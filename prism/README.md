@@ -133,7 +133,7 @@ public class Sample {
     // Configure the client
     // ...
     CategoriesApi categoriesApi = new CategoriesApi(client);
-    String extId = "4dbFF9AB-D50b-02EF-c3Fe-1f3adFACcc09";
+    String extId = "bBD0FeD1-cd4f-FaB4-00b9-E68c1adCCF94";
     String expand = null;
       = categoriesApi.getCategoryById(extId, expand);
   }
@@ -170,7 +170,7 @@ public class Sample {
     // ...
     // perform GET call
     CategoriesApi categoriesApi = new CategoriesApi(client);
-    String extId = "4dbFF9AB-D50b-02EF-c3Fe-1f3adFACcc09";
+    String extId = "bBD0FeD1-cd4f-FaB4-00b9-E68c1adCCF94";
     String expand = null;
       = categoriesApi.getCategoryById(extId, expand);
     // Extract E-Tag Header
