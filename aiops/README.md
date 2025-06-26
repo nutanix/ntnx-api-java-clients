@@ -9,7 +9,7 @@ The Java client for Nutanix AIOps APIs is designed for Java client application d
 ## Version
 
 - API version: v4.0
-- Package version: 4.0.1
+- Package version: 4.0.2
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>aiops-java-client</artifactId>
-  <version>4.0.1</version>
+  <version>4.0.2</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:aiops-java-client:4.0.1")
+    implementation("com.nutanix.api:aiops-java-client:4.0.2")
 }
 ```
 
@@ -208,7 +208,7 @@ public class Sample {
     // Configure the client
     // ...
     StatsApi statsApi = new StatsApi(client);
-    String sourceExtId = "2cb09F89-acAf-1cfA-dC45-AffFCaAfB4e7";
+    String sourceExtId = "18962aF5-3BdB-Cd59-5DcB-bAbfbDDD3Dab";
     int page = 0;
     int limit = 50;
     String filter = null;
