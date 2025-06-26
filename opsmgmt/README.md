@@ -9,7 +9,7 @@ The Java client for Nutanix Cloud Management Platform APIs is designed for Java 
 ## Version
 
 - API version: v4.0
-- Package version: 4.0.1
+- Package version: 4.0.2
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>opsmgmt-java-client</artifactId>
-  <version>4.0.1</version>
+  <version>4.0.2</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:opsmgmt-java-client:4.0.1")
+    implementation("com.nutanix.api:opsmgmt-java-client:4.0.2")
 }
 ```
 
@@ -133,7 +133,7 @@ public class Sample {
     // Configure the client
     // ...
     ReportConfigApi reportConfigApi = new ReportConfigApi(client);
-    String extId = "0BCEe5C5-FF9B-9b8F-eeC6-aA7f93a6F0Ea";
+    String extId = "FeEA4aaF-Bc8A-8cb8-dAFc-cCbFfbfEFDB9";
       = reportConfigApi.getReportConfigById(extId);
   }
 }
@@ -169,7 +169,7 @@ public class Sample {
     // ...
     // perform GET call
     ReportConfigApi reportConfigApi = new ReportConfigApi(client);
-    String extId = "0BCEe5C5-FF9B-9b8F-eeC6-aA7f93a6F0Ea";
+    String extId = "FeEA4aaF-Bc8A-8cb8-dAFc-cCbFfbfEFDB9";
       = reportConfigApi.getReportConfigById(extId);
     // Extract E-Tag Header
     final String eTagHeader = ApiClient.getEtag();
@@ -211,10 +211,10 @@ public class Sample {
     ReportConfigApi reportConfigApi = new ReportConfigApi(client);
     int page = 0;
     int limit = 50;
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-      = reportConfigApi.listReportConfigs(page, limit, null, null, null);
+    String filter = null;
+    String orderby = null;
+    String select = null;
+      = reportConfigApi.listReportConfigs(page, limit, filter, orderby, select);
   }
 }
 ```
