@@ -208,11 +208,11 @@ public class Sample {
     // Configure the client
     // ...
     StatsApi statsApi = new StatsApi(client);
-    String sourceExtId = "dda482bA-bc3c-FFee-0F8B-790e668abafb";
+    String sourceExtId = "2cb09F89-acAf-1cfA-dC45-AffFCaAfB4e7";
     int page = 0;
     int limit = 50;
-    String null = "string_sample_data";
-      = statsApi.getEntityDescriptorsV4(sourceExtId, page, limit, null);
+    String filter = null;
+      = statsApi.getEntityDescriptorsV4(sourceExtId, page, limit, filter);
   }
 }
 ```
