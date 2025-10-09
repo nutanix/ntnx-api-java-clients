@@ -1,6 +1,6 @@
 # Java Client For Nutanix Licensing APIs
 
-The Java client for Nutanix Licensing APIs is designed for Java client application developers offering them simple and flexible access to APIs that licensing desc placeholder.
+The Java client for Nutanix Licensing APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage licenses for your clusters and Prism Central, get information on applied licenses, license compliance details and feature entitlements.
 ## Features
 - Invoke Nutanix APIs with a simple interface.
 - Handle Authentication seamlessly.
@@ -8,8 +8,8 @@ The Java client for Nutanix Licensing APIs is designed for Java client applicati
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.1
-- Package version: 4.1.1
+- API version: v4.2
+- Package version: 4.2.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>licensing-java-client</artifactId>
-  <version>4.1.1</version>
+  <version>4.2.1</version>
 </dependency>
 ```
 
@@ -36,7 +36,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:licensing-java-client:4.1.1")
+    implementation("com.nutanix.api:licensing-java-client:4.2.1")
 }
 ```
 
@@ -223,7 +223,7 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=licensing&version=v4.1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=licensing&version=v4.2&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
 This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
