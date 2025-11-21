@@ -1,6 +1,6 @@
-# Java Client For Nutanix Prism Versioned APIs
+# Java Client For Nutanix Prism APIs
 
-The Java client for Nutanix Prism Versioned APIs is designed for Java client application developers offering them simple and flexible access to APIs that task Management, Category Associations, Prism Central DR, Alerts, Alert policies, Events and Audits.
+The Java client for Nutanix Prism APIs is designed for Java client application developers offering them simple and flexible access to APIs that manage Tasks, Category Associations and Submit Batch Operations.
 ## Features
 - Invoke Nutanix APIs with a simple interface.
 - Handle Authentication seamlessly.
@@ -8,8 +8,8 @@ The Java client for Nutanix Prism Versioned APIs is designed for Java client app
 - Use standard methods for installation.
 ## Version
 
-- API version: v4.0.a1
-- Package version: 4.0.2-alpha-1
+- API version: v4.1
+- Package version: 4.1.1
 
 ## Requirements.
 
@@ -28,7 +28,7 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 <dependency>
   <groupId>com.nutanix.api</groupId>
   <artifactId>prism-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
+  <version>4.1.1</version>
 </dependency>
 ```
 
@@ -36,13 +36,13 @@ This library is distributed on [Maven Central](https://search.maven.org/). In or
 
 ```groovy
 dependencies {
-    implementation("com.nutanix.api:prism-java-client:4.0.2-alpha-1")
+    implementation("com.nutanix.api:prism-java-client:4.1.1")
 }
 ```
 
 ## Configuration
 
-The Java client for Nutanix Prism Versioned APIs can be configured with the following parameters
+The Java client for Nutanix Prism APIs can be configured with the following parameters
 
 | Parameter | Description                                                                      | Required | Default Value|
 |-----------|----------------------------------------------------------------------------------|----------|--------------|
@@ -57,6 +57,7 @@ The Java client for Nutanix Prism Versioned APIs can be configured with the foll
 | retryInterval| Interval in milliseconds at which retry attempts are made                     | No       | 3000         |
 | connectTimeout| Connection timeout in milliseconds for all operations                        | No       | 30000        |
 | readTimeout| Read timeout in milliseconds for all operations                                 | No       | 30000        |
+| downloadDirectory| Directory where downloaded files will be stored                           | No       | current Working Directory|
 
 
 ### Sample Configuration
@@ -76,13 +77,35 @@ public class Sample {
 ```
 
 ### Authentication
-Nutanix APIs currently support HTTP Basic Authentication only, and the client can be configured using the username and password parameters to send Basic headers along with every request.
+Nutanix APIs currently support two type of authentication schemes:
+
+- **HTTP Basic Authentication**
+      - The Java client can be configured using the username and password parameters to send Basic headers along with every request.
+- **API Key Authentication**
+      - The Java client can be configured to set an API key to send "**X-ntnx-api-key**" header with every request.
+  ```java
+  import com.nutanix.pri.java.client.ApiClient;
+
+  public class Sample {
+    public void configureClient() {
+      ApiClient client = new ApiClient();
+      client.setApiKey("abcde12345");
+    }
+  }
+  ```
+
+
 ### Retry Mechanism
 The client can be configured to retry requests that fail with the following status codes. The numbers of seconds before which the next retry is attempted is determined by the retryInterval:
 
 - [408 - Request Timeout](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408)
+- [429 - Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
 - [502 - Bad Gateway](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)
 - [503 - Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503)
+
+The client will also redirect requests that fail with [302 - Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302) to the new location specified in the response header `Location`.
+! Note : Within Java SDK maximum retry attempts and maximum redirect attempts are limited by the same variable maxRetryAttempts.
+
 ```java
 import com.nutanix.pri.java.client.ApiClient;
 
@@ -90,7 +113,7 @@ public class Sample {
   public void configureClient() {
     ApiClient client = new ApiClient();
     client.setMaxRetryAttempts(5); // Max retry attempts while reconnecting on a loss of connection
-    client.setRetryInterval(5000); // Interval in ms to use during retry attempts
+    client.setRetryInterval(5000); // Interval in ms to use during retry or redirection attempts
   }
 }
 ```
@@ -101,18 +124,18 @@ public class Sample {
 
 ```java
 import com.nutanix.pri.java.client.ApiClient;
-import com.nutanix.pri.java.client.api.SystemDefinedPoliciesApi;
-import com.nutanix.dp1.pri.prism.v4.policies.GetSdaPolicyApiResponse;
+import com.nutanix.pri.java.client.api.CategoriesApi;
+import com.nutanix.dp1.pri.prism.v4.config.GetCategoryApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
-    String entityUid = "string_sample_data";
-    boolean globalConfig = true;
-    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(entityUid, globalConfig);
+    CategoriesApi categoriesApi = new CategoriesApi(client);
+    String extId = "bBD0FeD1-cd4f-FaB4-00b9-E68c1adCCF94";
+    String expand = null;
+      = categoriesApi.getCategoryById(extId, expand);
   }
 }
 ```
@@ -138,7 +161,7 @@ You can also modify the headers sent with each individual operation:
 Nutanix APIs require that concurrent updates are protected using [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) headers. This would mean that the [ETag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) header received in the response of a fetch (GET) operation should be used as an [If-Match](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match) header for the modification (PUT) operation.
 ```java
 import com.nutanix.pri.java.client.ApiClient;
-import com.nutanix.dp1.pri.prism.v4.policies.GetSdaPolicyApiResponse;
+import com.nutanix.dp1.pri.prism.v4.config.GetCategoryApiResponse;
 
 public class Sample {
   public void performOperation() {
@@ -146,19 +169,19 @@ public class Sample {
     // Configure the client
     // ...
     // perform GET call
-    SystemDefinedPoliciesApi systemDefinedPoliciesApi = new SystemDefinedPoliciesApi(client);
-    String entityUid = "string_sample_data";
-    boolean globalConfig = true;
-    GetSdaPolicyApiResponse getSdaPolicyApiResponse = systemDefinedPoliciesApi.getSdaPolicyById(entityUid, globalConfig);
+    CategoriesApi categoriesApi = new CategoriesApi(client);
+    String extId = "bBD0FeD1-cd4f-FaB4-00b9-E68c1adCCF94";
+    String expand = null;
+      = categoriesApi.getCategoryById(extId, expand);
     // Extract E-Tag Header
-    final String eTagHeader = ApiClient.getEtag(getSdaPolicyApiResponse);
+    final String eTagHeader = ApiClient.getEtag();
     // ...
     // Perform update call with received E-Tag reference
-    SystemDefined systemDefined = (SystemDefined) getSdaPolicyApiResponse.getData();
+    byte[] requestBody = (byte[]) .getData();
     // initialize/change parameters for update
     HashMap<String, Object> opts = new HashMap<>();
     opts.put("If-Match", eTagHeader);
-    systemDefinedPoliciesApi.updateSdaPolicy(systemDefined, entityUid, opts);
+    categoriesApi.updateCategoryById(requestBodyextId, , opts);
   }
 }
 
@@ -173,26 +196,27 @@ List Operations for Nutanix APIs support pagination, filtering, sorting and proj
 | $limit    | specifies the total number of records returned in the result set. Must be a positive integer between 0 and 100. Any number out of this range will lead to a validation error. If the limit is not provided a default value of 50 records will be returned in the result set|
 | $filter   | allows clients to filter a collection of resources. The expression specified with $filter is evaluated for each resource in the collection, and only items where the expression evaluates to true are included in the response. Expression specified with the $filter must conform to the [OData V4.01 URL](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part2-url-conventions.html#sec_SystemQueryOptionfilter) conventions. |
 | $orderby  | allows clients to specify the sort criteria for the returned list of objects. Resources can be sorted in ascending order using asc or descending order using desc. If asc or desc are not specified the resources will be sorted in ascending order by default. For example, 'orderby=templateName desc' would get all templates sorted by templateName in desc order. |
-| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e. *), then all properties on the matching resource will be returned. |
-| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expand item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Allowed system query options are $filter,$select, $orderby. |
+| $select   | allows clients to request a specific set of properties for each entity or complex type. Expression specified with the $select must conform to the OData V4.01 URL conventions. If a $select expression consists of a single select item that is an asterisk (i.e., *), then all properties on the matching resource will be returned. |
+| $expand   | allows clients to request related resources when a resource that satisfies a particular request is retrieved. Each expanded item is evaluated relative to the entity containing the property being expanded. Other query options can be applied to an expanded property by appending a semicolon-separated list of query options, enclosed in parentheses, to the property name. Permissible system query options are $filter,$select and $orderby. |
 
 List Options can be passed to list operations in order to perform pagination, filtering etc.
 ```java
 import com.nutanix.pri.java.client.ApiClient;
-import com.nutanix.pri.java.client.api.AlertsApi;
-import com.nutanix.dp1.pri.prism.v4.alerts.AlertListApiResponse;
+import com.nutanix.pri.java.client.api.BatchesApi;
+import com.nutanix.dp1.pri.prism.v4.operations.ListBatchesApiResponse;
 
 public class Sample {
   public void performOperation() {
     ApiClient client = new ApiClient();
     // Configure the client
     // ...
-    AlertsApi alertsApi = new AlertsApi(client);
+    BatchesApi batchesApi = new BatchesApi(client);
     int page = 0;
     int limit = 50;
-    String null = "string_sample_data";
-    String null = "string_sample_data";
-    AlertListApiResponse alertListApiResponse = alertsApi.getAlerts(page, limit, null, null);
+    String filter = null;
+    String orderby = null;
+    String select = null;
+      = batchesApi.listBatches(page, limit, filter, orderby, select);
   }
 }
 ```
@@ -201,10 +225,10 @@ The list of filterable and sortable fields with expansion keys can be found in t
 
 ## API Reference
 
-This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.0.a1&language=java). This documentation is auto-generated, and the location may change.
+This library has a full set of [API Reference Documentation](https://developers.nutanix.com/sdk-reference?namespace=prism&version=v4.1&language=java). This documentation is auto-generated, and the location may change.
 
 ## License
-This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
+This library is licensed under Apache 2.0 license. Full license text is available in [LICENSE](https://www.apache.org/licenses/LICENSE-2.0.txt).
 
 ## Contact us
 In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com)

@@ -1,98 +1,65 @@
-# Java Client Libraries for Nutanix APIs
+# Java SDKs for Nutanix APIs
+Staging Area for Java SDKs of Nutanix APIs to be published externally
 
-This project contains steps  for installing and using Java Client Libraries for Nutanix APIs  grouped together by their namespace. Clients are currently
-available for the following namespaces.
+# Versions
+| Namespace    | Description                                  | Package Name                            | Version          |
+|--------------|----------------------------------------------|-----------------------------------------|------------------|
+| vmm          | Virtual Machine Management                   | com.nutanix.api.vmm-java-client         | 4.0.3-alpha-1    |
+| prism        | Tasks and Monitoring                         | com.nutanix.api.prism-java-client       | 4.0.3-alpha-2    |
+| clustermgmt  | Infra Management                             | com.nutanix.api.clustermgmt-java-client | 4.0.1-beta-1    |
+| aiops        | Stats                                        | com.nutanix.api.aiops-java-client       | 4.0.3-alpha-2    |
+| storage      | Storage Containers                           | com.nutanix.api.storage-java-client     | 4.0.2-alpha-3    |
+| iam          | Identity and Access Management               | com.nutanix.api.iam-java-client         | 4.0.1-beta-1    |
+| lcm          | Life Cycle Management                        | com.nutanix.api.lcm-java-client         | 4.0.1-alpha-1    |
+| files        | File Server Management                       | com.nutanix.api.files-java-client       | 4.0.1-alpha-2    |
+| networking   | AHV Networking                               | com.nutanix.api.networking-java-client  | 4.0.1-beta-1    |
+| dataprotection   | Data Protection                          | com.nutanix.api.dataprotection-java-client  | 4.0.1-alpha-4    |
 
-| Namespace    | Description                                                                                         |
-|--------------|-----------------------------------------------------------------------------------------------------|
-| vmm          | Manage the life-cycle of virtual machines hosted on Nutanix clusters.                                        |
-| prism        | Manage Tasks, Category Associations, Alerts, Alert policies, Events and Audits.|
-| clustermgmt  | Manage Hosts, Clusters, and other Nutanix infrastructure.                                                    |
-| aiops        | Manage Nutanix infrastructure using Analysis, Reporting, Capacity Planning, What if Analysis, VM Rightsizing, Troubleshooting, App Discovery, Broad Observability, and Ops Automation through Playbooks.|
-| storage      | Manage Volume Groups and Storage Containers hosted on Nutanix clusters.                                     |
-| iam          | Manage User Identity and Access.                                                                     |
-| lcm          | Manage Infrastructure, Software and Firmware Upgrades. |
-| files        | Manage virtual file servers, create and configure shares for client access, protect them using DR and sync policies, provision storage space and administer security controls.|
-| networking   | Manage networking configuration on Nutanix clusters, including AHV and advanced networking.|
 # Project Structure
-Project contains a top level directory corresponding to each namespace as listed above. Each namespace directory contains 
-a README with instructions for getting started with that client. 
+Project will contain the following: 
+ - a directory corresponding to each namespace as listed above. Each namespace directory will contain a README.md 
+   pertaining to the namespace
+
+# Packages
+Java packages will be published into this repository for each namespace as listed above. The package will contain the 
+following
+   | Package File                                   | Description                   |
+   |------------------------------------------------|-------------------------------|
+   | {namespace}-java-client-{version}.jar          | Jar file                      |
+   | {namespace}-java-client-{version}.sha1         | sha1 of the jar file          |
+   | {namespace}-java-client-{version}.md5          | md5 of the jar file           |
+   | {namespace}-java-client-{version}-sources.jar  | Sources Jar file              |
+   | {namespace}-java-client-{version}-sources.sha1 | sha1 of the sources jar file  |
+   | {namespace}-java-client-{version}-sources.md5  | md5 of the sources jar file   |
+   | {namespace}-java-client-{version}-javadoc.jar  | Javadoc Jar file              |
+   | {namespace}-java-client-{version}-javadoc.sha1 | sha1 of the javadoc jar file  |
+   | {namespace}-java-client-{version}-javadoc.md5  | md5 of the javadoc jar file   |
+   | {namespace}-java-client-{version}.pom          | pom file of the project       |
 
 
-## Getting Started
+# Publishing process
 
-The libraries are distributed on [Maven Central](https://mvnrepository.com/repos/central). In order to add it as a dependency, please do the following:
-
-#### Using Maven
-
-In order to use the aiops java client 
+Edit the pom.xml to change the url attribute from
 
 ```xml
-<dependency>
-  <groupId>com.nutanix.api</groupId>
-  <artifactId>aiops-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
-</dependency>
-```
-and to use the vmm client 
-
-```xml
-<dependency>
-  <groupId>com.nutanix.api</groupId>
-  <artifactId>vmm-java-client</artifactId>
-  <version>4.0.2-alpha-1</version>
-</dependency>
-```
-and so on...
-#### Using Gradle
-In order to use the aiops java client
-
-```groovy
-dependencies {
-    implementation("com.nutanix.api:aiops-java-client:4.0.1-alpha-1")
-}
+<url>https://github.com/nutanix-core/ntnx-api-java-sdk-external/blob/main/vmm/README.md</url>
+to
+<url>https://github.com/nutanix/ntnx-api-java-clients/blob/main/vmm/README.md</url>
 ```
 
-and to use the vmm client
 
-```groovy
-dependencies {
-    implementation("com.nutanix.api:vmm-java-client:4.0.1-alpha-1")
-}
+## Architecture
+
+![image (1)](https://user-images.githubusercontent.com/50940815/174028904-fb7c5869-c033-4d19-a101-25388f9d09aa.png)
+
+## Important Note:
+```diff
+- SDK packages are uploaded through an automated pipeline. No manual changes must be made.
 ```
+Click [here](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) for more info about github packages.
 
-and so on...
-
-
-and consume them as:
-
-```java
-import com.nutanix.aio.java.client.ApiClient;
-
-public class Sample {
-  public void configureClient() {
-    ApiClient client = new ApiClient();
-    client.setHost("10.19.50.27"); // IPv4/IPv6 address or FQDN of the cluster
-    client.setPort(9440); // Port to which to connect to
-    client.setUsername("admin"); // UserName to connect to the cluster
-    client.setPassword("password"); // Password to connect to the cluster
-  }
-}
-```
-
-For detailed instructions on installing individual clients, please refer to the README documentation for the respective clients in the namespace directories.
-
-
-## Status
-These are auto generated Java clients generated from Open API v3.0 yaml specification documents.
-Due to the auto-generated nature of these clients, they may contain breaking changes from one release to
-the next.
-
-## API Reference
-These clients have a full set of [API Reference Documentation](https://developers.nutanix.com/). This documentation is auto-generated, and the location may change.
-
-## License
-This library is licensed under Nutanix proprietary license. Full license text is available in [LICENSE](https://developers.nutanix.com/license).
-
-## Contact us
-In case of issues please reach out to us at the [mailing list](mailto:sdk@nutanix.com).
+#### Contact List
+1. [Sujeet Mishra(Staging Publishing)](mailto:sujeet.mishra@nutanix.com)
+2. [Athar Ejaz(Staging Publishing)](mailto:athar.ejaz@nutanix.com)
+3. [Gagan Singh(Staging Publishing)](mailto:gagan.singh@nutanix.com)
+4. [Owen Richter(External Publishing)](mailto:owen.richter@nutanix.com)
